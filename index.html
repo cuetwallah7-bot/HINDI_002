@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CUET UG Hindi Mock 2 · Hard</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #e0f2fe, #f0fdf4, #fef9c3, #ede9fe);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #0f172a;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+      opacity: 0;
+      animation: pageFadeIn 0.5s ease-out forwards;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pageFadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    body.dark {
+      background: #020617;
+      color: #e2e8f0;
+    }
+    body.dark .card-modern {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(16px);
+      border-color: rgba(51, 65, 85, 0.6);
+    }
+    body.dark .card-header {
+      background: transparent;
+      border-bottom-color: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .option-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    body.dark .option-item.active-opt {
+      background: linear-gradient(135deg, #1e3a8a, #1e40af);
+      color: white;
+    }
+    body.dark .q-text {
+      background: #1e293b;
+      border-left-color: #f59e0b;
+      color: #f8fafc;
+    }
+    body.dark .pal-num {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .analysis-box {
+      background: #0f172a;
+    }
+    body.dark .correct-opt {
+      background: #064e3b !important;
+      border-color: #10b981 !important;
+      color: #ccf0e6;
+    }
+    body.dark .wrong-opt {
+      background: #7f1a1a !important;
+      border-color: #f87171 !important;
+      color: #ffe0e0;
+    }
+    body.dark .notice-banner {
+      background: #2d1f00;
+      color: #ffedd5;
+      border-left-color: #fb923c;
+    }
+    body.dark .question-image-container {
+      background-color: rgba(30, 41, 59, 0.6);
+    }
+    :root {
+      --nta-primary: #0f3b2c;
+      --nta-accent: #e67e22;
+      --nta-success: #10b981;
+      --nta-danger: #ef4444;
+      --nta-gold: #fbbf24;
+    }
+    .card-modern {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+    .card-modern:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    .card-header {
+      padding: 18px 20px;
+      background: transparent;
+      border-bottom: 1px solid #eef2ff;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-spinner {
+      width: 56px;
+      height: 56px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top: 4px solid var(--nta-accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .app-header {
+      background: linear-gradient(135deg, #0f3b2c 0%, #1e5a4a 100%);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo i {
+      font-size: 1.8rem;
+      color: #facc15;
+    }
+    .logo h2 {
+      font-size: 1rem;
+      color: white;
+      font-weight: 700;
+    }
+    .badge-user {
+      background: #1e6b66;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+    }
+    .version-tag {
+      font-size: 0.7rem;
+      background: #1e6b66;
+      border-radius: 20px;
+      padding: 2px 10px;
+      color: #ffe6b3;
+      margin-left: 8px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .welcome-hero {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .welcome-hero i {
+      font-size: 4rem;
+      color: var(--nta-primary);
+      background: #dcfce7;
+      padding: 20px;
+      border-radius: 60px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(11, 59, 63, 0.2); }
+      70% { box-shadow: 0 0 0 12px rgba(11, 59, 63, 0); }
+      100% { box-shadow: 0 0 0 0; }
+    }
+    .input-group {
+      background: #f1f5f9;
+      border-radius: 60px;
+      padding: 4px 18px;
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      border: 1px solid #e2e8f0;
+    }
+    .input-group input {
+      border: none;
+      background: transparent;
+      padding: 14px 12px;
+      font-size: 1rem;
+      flex: 1;
+      outline: none;
+      font-weight: 500;
+    }
+    .btn-block {
+      width: 100%;
+      padding: 15px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0f3b2c, #1e5a4a);
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .btn-block:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.3);
+    }
+    .btn-block:active {
+      transform: scale(0.96);
+    }
+    .btn-outline {
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+    }
+    body.dark .btn-outline {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+    .flex-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .flex-btns button {
+      flex: 1;
+      margin-top: 0;
+    }
+    .question-panel {
+      padding: 20px;
+    }
+    .q-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.5;
+      background: linear-gradient(135deg, #fff7ed, #fffbeb);
+      padding: 20px;
+      border-radius: 24px;
+      margin: 16px 0;
+      border-left: 6px solid #f97316;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+    .chapter-tag {
+      display: inline-block;
+      background: #0f3b2c;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .option-item {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .option-item:hover {
+      transform: scale(1.02);
+      border-color: #0f3b2c;
+    }
+    .option-item.active-opt {
+      background: linear-gradient(135deg, #0f3b2c, #1e5a4a);
+      color: white;
+      transform: scale(1.03);
+    }
+    .correct-opt {
+      background: #d1fae5 !important;
+      border: 2px solid #10b981 !important;
+      cursor: default;
+    }
+    .wrong-opt {
+      background: #fee2e2 !important;
+      border: 2px solid #ef4444 !important;
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 800;
+      background: white;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 12px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 14px 8px;
+      border-radius: 50px;
+      background: #f1f5f9;
+      border: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .primary-btn {
+      background: var(--nta-primary);
+      color: white;
+    }
+    .timer-circle {
+      background: radial-gradient(circle at center, #111827, #000);
+      border: 2px solid #facc15;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: monospace;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #facc15;
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+    .pal-num {
+      background: #f1f5f9;
+      border-radius: 12px;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pal-num:hover {
+      transform: scale(1.1);
+    }
+    .pal-answered {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+    .pal-marked {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+    }
+    .pal-visited {
+      background: #64748b;
+      color: white;
+    }
+    .pal-current {
+      border: 3px solid var(--nta-primary);
+      background: #e0e7ff;
+      transform: scale(1.02);
+    }
+    .hidden {
+      display: none !important;
+    }
+    .legend {
+      display: flex;
+      justify-content: space-evenly;
+      padding: 12px;
+      border-top: 1px solid #eef2ff;
+      font-size: 0.75rem;
+    }
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .analysis-box {
+      background: #eef2ff;
+      border-radius: 24px;
+      padding: 12px;
+      margin: 12px;
+    }
+    .dark-toggle {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .notice-banner {
+      background: #ffedd5;
+      border-left: 6px solid #f97316;
+      padding: 12px 16px;
+      border-radius: 20px;
+      margin: 12px 0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    #floatingNav {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+    #floatingNav button {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: #0f3b2c;
+      color: white;
+      font-size: 1.2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    #floatingNav button:active {
+      transform: scale(0.9);
+    }
+    .result-highlight {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #10b981;
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+    .lang-selector {
+      background: #f1f5f9;
+      border-radius: 40px;
+      padding: 4px;
+      display: flex;
+      margin: 10px 0;
+    }
+    .lang-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 40px;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn.active-lang {
+      background: var(--nta-primary);
+      color: white;
+    }
+    body.dark .lang-selector {
+      background: #334155;
+    }
+    .question-image-container {
+      text-align: center;
+      margin: 15px 0;
+      padding: 10px;
+      background-color: rgba(255, 255, 255, 0.6);
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+    .question-image-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+    @media (max-width: 480px) {
+      .timer-circle { font-size: 1.2rem; padding: 6px 14px; }
+      .q-text { font-size: 1rem; }
+      .btn-block { padding: 14px; }
+      .card-header { flex-direction: column; align-items: stretch; }
+      #floatingNav button { width: 45px; height: 45px; }
+    }
+    .match-table { width: 100%; border-collapse: collapse; background: rgba(255,255,240,0.5); border-radius: 20px; overflow: hidden; margin: 10px 0; }
+    .match-table td, .match-table th { padding: 8px 12px; border: 1px solid #cbd5e1; vertical-align: top; text-align: left; }
+    body.dark .match-table { background: #0f172a; }
+  </style>
+</head>
+<body>
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loader-spinner"></div>
+  <div id="loadingMessage" style="color:white; margin-top:20px;">लोड हो रहा है...</div>
+</div>
+
+<div class="app-header">
+  <div class="logo"><i class="fas fa-language"></i><h2>CUET UG Hindi 2026 <span class="version-tag"><i class="fas fa-bolt"></i> Mock 2</span></h2></div>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i></button>
+    <div class="badge-user" id="headerNameDisplay"><i class="fas fa-id-card"></i> अभ्यर्थी</div>
+  </div>
+</div>
+
+<div class="container">
+  <div id="welcomePanel" class="card-modern">
+    <div class="welcome-hero">
+      <i class="fas fa-puzzle-piece"></i>
+      <h2 style="margin: 16px 0;">CUET UG Hindi Language Mock 2<br>कठिन स्तर (Hard Pattern)</h2>
+      <p style="color:#475569;">⚡ 40 प्रश्न | +5 / -1 | 45 मिनट | गद्यांश · व्याकरण · साहित्य</p>
+      <div class="notice-banner">
+        <i class="fas fa-info-circle" style="font-size:1.2rem;"></i>
+        <span>⚠️ CUET पैटर्न आधारित। हिंदी भाषा। Join <a href="https://t.me/MOCK_2026" target="_blank" style="color:#0f3b2c; font-weight:700;">@MOCK_2026</a> अपडेट के लिए।</span>
+      </div>
+      <div class="input-group"><i class="fas fa-user-pen"></i><input type="text" id="candidateNameField" placeholder="रोल नंबर / नाम दर्ज करें" autocomplete="off"></div>
+      <button id="proceedToInstBtn" class="btn-block"><i class="fas fa-arrow-right"></i> परीक्षा शुरू करें</button>
+      <div class="flex-btns">
+        <button id="viewLiveLeaderboardBtn" class="btn-block btn-outline"><i class="fas fa-trophy"></i> लीडरबोर्ड</button>
+        <button id="quickStatsBtn" class="btn-block btn-outline"><i class="fas fa-chart-line"></i> मेरे आँकड़े</button>
+      </div>
+      <div id="resumeSection" class="hidden" style="margin-top: 16px;">
+        <button id="resumeMockBtn" class="btn-block" style="background:#d97706;"><i class="fas fa-play-circle"></i> परीक्षा जारी रखें</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="instructionsPanel" class="card-modern hidden">
+    <div class="card-header"><i class="fas fa-circle-info"></i> परीक्षा निर्देश (हिंदी हार्ड 2026)</div>
+    <div style="padding: 20px;">
+      <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><i class="fas fa-check-circle" style="color:#10b981;"></i> CUET UG हिंदी भाषा के पूर्ण 40 प्रश्न।</li>
+        <li><i class="fas fa-ban"></i> गलत उत्तर: -1, सही उत्तर: +5 अंक।</li>
+        <li><i class="fas fa-language"></i> सभी प्रश्न और विकल्प हिंदी में।</li>
+        <li><i class="fas fa-lightbulb"></i> प्रत्येक प्रश्न के लिए संकेत और व्याख्या।</li>
+        <li><i class="fas fa-stopwatch"></i> सख्त 45 मिनट का टाइमर · ऑटो-सबमिट।</li>
+        <li><i class="fas fa-chart-simple"></i> रिपोर्ट, लीडरबोर्ड, उत्तर समीक्षा।</li>
+      </ul>
+      <div class="action-row" style="margin-top: 24px;">
+        <button id="confirmStartExam" class="action-btn primary-btn">मैं सहमत हूँ और शुरू करें</button>
+        <button id="backToWelcomeBtn" class="action-btn">रद्द करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="testPanel" class="hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="background:white; padding: 8px 16px; border-radius: 60px; font-weight:600;"><i class="fas fa-list"></i> Q <span id="currentQno">1</span>/40</span>
+      <div class="timer-circle" id="liveTimer">45:00</div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">
+        <span><i class="fas fa-microscope"></i> <span id="sectionLabel">खंड</span></span>
+        <span><span id="difficultyBadge" style="background:#fef3c7; padding:4px 12px; border-radius:40px; font-size:0.7rem;">⚡ कठिन</span></span>
+      </div>
+      <div class="question-panel">
+        <div id="chapterTagDisplay" class="chapter-tag">विषय</div>
+        <div id="questionText" class="q-text">प्रश्न लोड हो रहा है...</div>
+        <div id="optionsList"></div>
+        <div class="action-row">
+          <button id="prevQMobile" class="action-btn"><i class="fas fa-chevron-left"></i> पिछला</button>
+          <button id="nextQMobile" class="action-btn">अगला <i class="fas fa-chevron-right"></i></button>
+          <button id="markReviewMobile" class="action-btn warning-btn"><i class="fas fa-flag"></i> चिह्नित</button>
+          <button id="hintBtnMobile" class="action-btn hint-btn"><i class="fas fa-lightbulb"></i> संकेत</button>
+          <button id="clearMobile" class="action-btn"><i class="fas fa-eraser"></i> हटाएं</button>
+        </div>
+        <button id="saveAndNextMobile" class="btn-block primary-btn" style="margin-top:6px;"><i class="fas fa-save"></i> सहेजें और अगला</button>
+      </div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">📊 प्रश्न पैलेट और विश्लेषण</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="legend">
+        <span><span class="legend-color" style="background:#10b981;"></span> उत्तर दिया</span>
+        <span><span class="legend-color" style="background:#f59e0b;"></span> चिह्नित</span>
+        <span><span class="legend-color" style="background:#94a3b8;"></span> देखा गया</span>
+      </div>
+      <div class="analysis-box" id="livePerformanceBox">
+        <i class="fas fa-chart-line"></i> प्रयास: <span id="attemptCount">0</span> | रुझान: <span id="trendMsg">—</span> | अनुत्तरित: <span id="unansweredCount">40</span>
+      </div>
+      <div style="padding: 16px;">
+        <button id="finalSubmitTestBtn" class="btn-block" style="background: #dc2626;"><i class="fas fa-check-double"></i> परीक्षा सबमिट करें</button>
+        <button id="pauseSaveBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-pause-circle"></i> प्रगति सहेजें</button>
+        <button id="fullScreenBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-expand"></i> फोकस मोड</button>
+        <div class="flex-btns" style="margin-top:12px;">
+          <button id="quickNavBtn" class="action-btn"><i class="fas fa-random"></i> अनुत्तरित</button>
+          <button id="jumpMarkedBtn" class="action-btn"><i class="fas fa-flag"></i> चिह्नित</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultPanel" class="card-modern hidden"></div>
+</div>
+
+<div id="floatingNav">
+  <button id="floatPrevBtn"><i class="fas fa-chevron-left"></i></button>
+  <button id="floatNextBtn"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzH1r2SCsbNBCO2ae-E0llDwWOHhKy0lnq-lTAoFNZt16Oy21rNMnYCbZTY_efxQ4Sn_w/exec';
+    const CURRENT_TEST_CODE = 'CUETHINDI02';
+    const CURRENT_TEST_NAME = 'CUET UG Hindi Mock 2';
+    
+    const GADYANSH = `"संस्कृति किसी राष्ट्र की आत्मा होती है। यह केवल खान-पान या वेशभूषा तक सीमित नहीं है, बल्कि यह उन विचारों, विश्वासों और कलाओं का संकलन है जो पीढ़ी-दर-पीढ़ी हस्तांतरित होते हैं। वैश्वीकरण के दौर में अपनी संस्कृति को बचाए रखना एक चुनौती है, परंतु यह आवश्यक है क्योंकि बिना जड़ के वृक्ष जीवित नहीं रह सकता।"`;
+    
+    const QUESTIONS = [
+      { cat:"अपठित गद्यांश", text_hi:`गद्यांश: ${GADYANSH}\n\nप्रश्न: गद्यांश के अनुसार 'संस्कृति' क्या है?`, opts_hi:["केवल खान-पान","राष्ट्र की आत्मा","विदेशी विचार","भौतिक संपत्ति"], correct:1, correctAns:"राष्ट्र की आत्मा", explanation_hi:"पहली पंक्ति देखें: 'संस्कृति किसी राष्ट्र की आत्मा होती है।'", hint_hi:"गद्यांश की पहली पंक्ति पढ़ें।" },
+      { cat:"अपठित गद्यांश", text_hi:`गद्यांश: ${GADYANSH}\n\nप्रश्न: 'पीढ़ी-दर-पीढ़ी' में कौन सा समास प्रयुक्त है?`, opts_hi:["तत्पुरुष","कर्मधारय","अव्ययीभाव","बहुव्रीहि"], correct:2, correctAns:"अव्ययीभाव", explanation_hi:"शब्द की पुनरावृत्ति अव्ययीभाव का लक्षण है।", hint_hi:"समास के प्रकार याद करें।" },
+      { cat:"अपठित गद्यांश", text_hi:`गद्यांश: ${GADYANSH}\n\nप्रश्न: वैश्वीकरण के दौर में मुख्य चुनौती क्या है?`, opts_hi:["व्यापार बढ़ाना","संस्कृति का संरक्षण","वृक्षारोपण","विदेश यात्रा"], correct:1, correctAns:"संस्कृति का संरक्षण", explanation_hi:"गद्यांश में स्पष्ट है: 'वैश्वीकरण के दौर में अपनी संस्कृति को बचाए रखना एक चुनौती है'।", hint_hi:"गद्यांश का मध्य भाग देखें।" },
+      { cat:"अपठित गद्यांश", text_hi:`गद्यांश: ${GADYANSH}\n\nप्रश्न: 'हस्तांतरित' शब्द का सही अर्थ क्या है?`, opts_hi:["हाथ से लिखा हुआ","एक हाथ से दूसरे हाथ में जाना","नष्ट हो जाना","स्थिर रहना"], correct:1, correctAns:"एक हाथ से दूसरे हाथ में जाना", explanation_hi:"हस्त + अंतरित = एक हाथ से दूसरे हाथ में देना।", hint_hi:"शब्द का संधि-विच्छेद करें।" },
+      { cat:"अपठित गद्यांश", text_hi:`गद्यांश: ${GADYANSH}\n\nप्रश्न: 'जड़' का विलोम गद्यांश के संदर्भ में क्या हो सकता है?`, opts_hi:["चेतन","तना","शाखा","फल"], correct:0, correctAns:"चेतन", explanation_hi:"जड़ (जो चेतना रहित हो) का विलोम चेतन (जिसमें चेतना हो) है।", hint_hi:"विलोम शब्द सोचें।" },
+      { cat:"व्याकरण", text_hi:"'पवन' शब्द का सही संधि-विच्छेद क्या होगा?", opts_hi:["प + वन","पो + अन","पौ + अन","प + अन"], correct:1, correctAns:"पो + अन", explanation_hi:"अयादि संधि (o + a = av) -> पो + अन = पवन।", hint_hi:"अयादि संधि का नियम लगाएं।" },
+      { cat:"व्याकरण", text_hi:"'लंबोदर' में कौन सा समास है?", opts_hi:["द्वंद्व","द्विगु","बहुव्रीहि","तत्पुरुष"], correct:2, correctAns:"बहुव्रीहि", explanation_hi:"तीसरा अर्थ 'गणेश' निकल रहा है, अतः बहुव्रीहि समास है।", hint_hi:"समास का अर्थ पहचानें।" },
+      { cat:"व्याकरण", text_hi:"निम्नलिखित में से कौन सा शब्द 'तत्सम' है?", opts_hi:["अचरज","अंधकार","आँख","ईंट"], correct:1, correctAns:"अंधकार", explanation_hi:"'अंधकार' संस्कृत से ज्यों का त्यों लिया गया है, शेष तद्भव हैं।", hint_hi:"तत्सम शब्द संस्कृत के निकट होते हैं।" },
+      { cat:"व्याकरण", text_hi:"'जो बहुत कम बोलता हो' के लिए एक शब्द:", opts_hi:["वाचाल","मितभाषी","मृदुभाषी","अल्पज्ञ"], correct:1, correctAns:"मितभाषी", explanation_hi:"मित + भाषी = कम बोलने वाला।", hint_hi:"शब्द का संधि-विच्छेद करें।" },
+      { cat:"व्याकरण", text_hi:"'शुद्ध वाक्य' का चयन करें:", opts_hi:["सीता ने गाना गाई।","सीता ने गाना गाया।","सीता गाना गाई।","सीता ने गाना गाई थी।"], correct:1, correctAns:"सीता ने गाना गाया।", explanation_hi:"'गाना' पुल्लिंग है, अतः 'गाया' का प्रयोग होगा।", hint_hi:"लिंग के अनुसार क्रिया का रूप बदलता है।" },
+      { cat:"शब्द सामर्थ्य", text_hi:"'अरविंद' का पर्यायवाची शब्द है:", opts_hi:["कमल","गुलाब","कल्पवृक्ष","केवड़ा"], correct:0, correctAns:"कमल", explanation_hi:"अरविंद और कमल दोनों का अर्थ एक ही है।", hint_hi:"फूलों के नाम याद करें।" },
+      { cat:"शब्द सामर्थ्य", text_hi:"'अलोक' का विलोम शब्द चुनिए:", opts_hi:["प्रकाश","अंधकार","रात्रि","अज्ञात"], correct:1, correctAns:"अंधकार", explanation_hi:"अलोक (प्रकाशहीन) का विलोम अंधकार (अंधेरा) है।", hint_hi:"विलोम शब्द का अर्थ समझें।" },
+      { cat:"शब्द सामर्थ्य", text_hi:"'कुल' और 'कूल' शब्द युग्म का सही अर्थ है:", opts_hi:["वंश-किनारा","किनारा-वंश","सारा-योग","ठंडा-वंश"], correct:0, correctAns:"वंश-किनारा", explanation_hi:"कुल = वंश, कूल = किनारा।", hint_hi:"श्रुतिसम भिन्नार्थक शब्द।" },
+      { cat:"शब्द सामर्थ्य", text_hi:"'अंगारों पर लोटना' मुहावरे का अर्थ:", opts_hi:["आग से खेलना","ईर्ष्या से जलना","बहुत मेहनत करना","खतरा उठाना"], correct:1, correctAns:"ईर्ष्या से जलना", explanation_hi:"अंगारों पर लोटना = जलन या ईर्ष्या से तड़पना।", hint_hi:"मुहावरों के अर्थ याद करें।" },
+      { cat:"शब्द सामर्थ्य", text_hi:"'अधजल गगरी छलकत जाए' लोकोक्ति का अर्थ:", opts_hi:["ज्ञान कम प्रदर्शन अधिक","गगरी का फूटना","पानी कम होना","संभलकर न चलना"], correct:0, correctAns:"ज्ञान कम प्रदर्शन अधिक", explanation_hi:"जिनके पास थोड़ा ज्ञान होता है, वे अधिक दिखावा करते हैं।", hint_hi:"लोकोक्ति का भाव समझें।" },
+      { cat:"काव्य और रस", text_hi:"'कनक कनक ते सौ गुनी, मादकता अधिकाय' में अलंकार है:", opts_hi:["अनुप्रास","यमक","श्लेष","उपमा"], correct:1, correctAns:"यमक", explanation_hi:"'कनक' शब्द दो बार आया है, अर्थ अलग (सोना और धतूरा)। यह यमक अलंकार है।", hint_hi:"शब्द की आवृत्ति और अर्थ पर ध्यान दें।" },
+      { cat:"काव्य और रस", text_hi:"'करुण रस' का स्थायी भाव क्या है?", opts_hi:["रति","उत्साह","शोक","क्रोध"], correct:2, correctAns:"शोक", explanation_hi:"करुण रस का स्थायी भाव शोक है।", hint_hi:"रस और स्थायी भाव की तालिका याद करें।" },
+      { cat:"काव्य और रस", text_hi:"'दोहा' के प्रथम और तृतीय चरण में कितनी मात्राएँ होती हैं?", opts_hi:["11-11","13-13","16-16","24-24"], correct:1, correctAns:"13-13", explanation_hi:"दोहा के विषम चरणों में 13-13 मात्राएँ होती हैं।", hint_hi:"दोहा का छंद विधान याद करें।" },
+      { cat:"काव्य और रस", text_hi:"'चरण कमल बंदौ हरिराई' में कौन सा अलंकार है?", opts_hi:["रूपक","उपमा","उत्प्रेक्षा","अतिशयोक्ति"], correct:0, correctAns:"रूपक", explanation_hi:"चरणों को कमल कहा गया है, उपमेय और उपमान में अभिन्नता है।", hint_hi:"रूपक अलंकार की परिभाषा देखें।" },
+      { cat:"काव्य और रस", text_hi:"शांत रस का स्थायी भाव है:", opts_hi:["वैराग्य","निर्वेद","क्षमा","दया"], correct:1, correctAns:"निर्वेद", explanation_hi:"शांत रस का स्थायी भाव निर्वेद (वैराग्य) है।", hint_hi:"रस सिद्धांत याद करें।" },
+      { cat:"हिंदी साहित्य", text_hi:"'गोदान' के लेखक कौन हैं?", opts_hi:["प्रसाद","प्रेमचंद","अज्ञेय","रेणु"], correct:1, correctAns:"प्रेमचंद", explanation_hi:"'गोदान' प्रेमचंद का प्रसिद्ध उपन्यास है।", hint_hi:"प्रमुख उपन्यास और लेखक।" },
+      { cat:"हिंदी साहित्य", text_hi:"'हिंदी साहित्य का स्वर्ण युग' किस काल को कहा जाता है?", opts_hi:["आदिकाल","भक्तिकाल","रीतिकाल","आधुनिक काल"], correct:1, correctAns:"भक्तिकाल", explanation_hi:"भक्तिकाल को हिंदी साहित्य का स्वर्ण युग कहा जाता है।", hint_hi:"साहित्य के काल विभाजन को दोहराएं।" },
+      { cat:"हिंदी साहित्य", text_hi:"'छायावाद' के चार स्तंभों में कौन शामिल नहीं है?", opts_hi:["निराला","महादेवी वर्मा","प्रेमचंद","सुमित्रानंदन पंत"], correct:2, correctAns:"प्रेमचंद", explanation_hi:"प्रेमचंद छायावादी कवि नहीं, कथाकार थे।", hint_hi:"छायावाद के प्रमुख कवि याद करें।" },
+      { cat:"हिंदी साहित्य", text_hi:"'पृथ्वीराज रासो' किस काल की रचना है?", opts_hi:["भक्तिकाल","आदिकाल","वीरगाथा काल","आधुनिक काल"], correct:1, correctAns:"आदिकाल", explanation_hi:"पृथ्वीराज रासो आदिकाल (वीरगाथा काल) की रचना है।", hint_hi:"आदिकाल की प्रमुख रचनाएँ।" },
+      { cat:"हिंदी साहित्य", text_hi:"'चिदंबरा' के लिए ज्ञानपीठ पुरस्कार किसे मिला?", opts_hi:["महादेवी वर्मा","पंत","दिनकर","अज्ञेय"], correct:1, correctAns:"पंत", explanation_hi:"सुमित्रानंदन पंत को 'चिदंबरा' के लिए ज्ञानपीठ पुरस्कार मिला।", hint_hi:"ज्ञानपीठ पुरस्कार विजेता और रचनाएँ।" },
+      { cat:"वाक्य क्रम", text_hi:"वाक्यों का सही क्रम (P-Q-R-S) चुनें:\nP: देश के\nQ: युवा शक्ति\nR: भविष्य की\nS: आधारशिला है", opts_hi:["PRQS","QPRS","PQRS","QRPS"], correct:1, correctAns:"QPRS", explanation_hi:"सही वाक्य: युवा शक्ति (Q) देश के (P) भविष्य की (R) आधारशिला है (S)।", hint_hi:"वाक्य को अर्थपूर्ण बनाएं।" },
+      { cat:"वाक्य क्रम", text_hi:"'वह पढ़ रहा होगा' में कौन सा काल है?", opts_hi:["सामान्य वर्तमान","संदिग्ध वर्तमान","अपूर्ण वर्तमान","पूर्ण वर्तमान"], correct:1, correctAns:"संदिग्ध वर्तमान", explanation_hi:"'होगा' संदेह सूचक है, अतः संदिग्ध वर्तमान काल है।", hint_hi:"काल के भेद पहचानें।" },
+      { cat:"वाक्य क्रम", text_hi:"'भाववाच्य' वाला वाक्य पहचानिए:", opts_hi:["राम पत्र लिखता है।","मुझसे चला नहीं जाता।","वह हँसता है।","उसने खाना खाया।"], correct:1, correctAns:"मुझसे चला नहीं जाता।", explanation_hi:"भाववाच्य में क्रिया सकर्मक/अकर्मक दोनों हो सकती है, यहाँ कर्ता की असमर्थता है।", hint_hi:"वाच्य के प्रकार याद करें।" },
+      { cat:"वाक्य क्रम", text_hi:"'उद्देश्य' और 'विधेय' किसके अंग हैं?", opts_hi:["वाक्य के","शब्द के","अर्थ के","रस के"], correct:0, correctAns:"वाक्य के", explanation_hi:"प्रत्येक वाक्य में उद्देश्य (कर्ता) और विधेय (क्रिया) होते हैं।", hint_hi:"वाक्य रचना के तत्व।" },
+      { cat:"विविध", text_hi:"'अर्थ' के आधार पर वाक्य के कितने भेद होते हैं?", opts_hi:["3","5","8","10"], correct:2, correctAns:"8", explanation_hi:"अर्थ के आधार पर वाक्य के 8 भेद होते हैं।", hint_hi:"वाक्य भेद की संख्या याद करें।" },
+      { cat:"विविध", text_hi:"'अभिज्ञ' का विलोम शब्द है:", opts_hi:["अज्ञ","तज्ञ","प्रज्ञ","चतुर"], correct:0, correctAns:"अज्ञ", explanation_hi:"अभिज्ञ (जानने वाला) का विलोम अज्ञ (न जानने वाला) है।", hint_hi:"विलोम शब्द खोजें।" },
+      { cat:"विविध", text_hi:"'द्विगु' समास का उदाहरण है:", opts_hi:["माता-पिता","यथाशक्ति","नवरत्न","पीतांबर"], correct:2, correctAns:"नवरत्न", explanation_hi:"नवरत्न (नौ रत्नों का समूह) द्विगु समास है।", hint_hi:"समास के प्रकार और उदाहरण।" },
+      { cat:"विविध", text_hi:"'श, ष, स, ह' कौन से व्यंजन कहलाते हैं?", opts_hi:["प्रकंपी","स्पर्शी","ऊष्म","अंतस्थ"], correct:2, correctAns:"ऊष्म", explanation_hi:"ये चारों ऊष्म व्यंजन हैं, जिनके उच्चारण में हवा रगड़ खाती है।", hint_hi:"व्यंजनों का वर्गीकरण याद करें।" },
+      { cat:"विविध", text_hi:"'अयोगवाह' किसे कहा जाता है?", opts_hi:["विसर्ग को","महाप्राण को","संयुक्त व्यंजन को","अल्पप्राण को"], correct:0, correctAns:"विसर्ग को", explanation_hi:"विसर्ग (:) अयोगवाह कहलाता है।", hint_hi:"हिंदी वर्णमाला के विशेष वर्ण।" },
+      { cat:"विविध", text_hi:"'उन्मेष' में किस उपसर्ग का प्रयोग हुआ है?", opts_hi:["उप","उद","अपी","अभी"], correct:1, correctAns:"उद", explanation_hi:"उद + मेष = उन्मेष। 'उद' उपसर्ग है।", hint_hi:"उपसर्ग और मूल शब्द अलग करें।" },
+      { cat:"विविध", text_hi:"'बिहारी' किस काल के कवि हैं?", opts_hi:["भक्तिकाल","रीतिकाल","आदिकाल","आधुनिक काल"], correct:1, correctAns:"रीतिकाल", explanation_hi:"बिहारी रीतिकाल के प्रमुख कवि हैं।", hint_hi:"रीतिकाल के कवि याद करें।" },
+      { cat:"विविध", text_hi:"'भारत भारती' के रचनाकार हैं:", opts_hi:["मैथिलीशरण गुप्त","दिनकर","माखनलाल चतुर्वेदी","प्रसाद"], correct:0, correctAns:"मैथिलीशरण गुप्त", explanation_hi:"'भारत भारती' मैथिलीशरण गुप्त की रचना है।", hint_hi:"प्रमुख कवि और उनकी रचनाएँ।" },
+      { cat:"विविध", text_hi:"'रौद्र रस' का स्थायी भाव क्या है?", opts_hi:["भय","क्रोध","घृणा","आश्चर्य"], correct:1, correctAns:"क्रोध", explanation_hi:"रौद्र रस का स्थायी भाव क्रोध है।", hint_hi:"रस और स्थायी भाव की सूची।" },
+      { cat:"विविध", text_hi:"'प्रत्यय' शब्द के कहाँ जुड़ते हैं?", opts_hi:["अंत में","आदि (शुरुआत) में","मध्य में","कहीं भी"], correct:0, correctAns:"अंत में", explanation_hi:"प्रत्यय मूल शब्द के अंत में जुड़ते हैं।", hint_hi:"प्रत्यय और उपसर्ग में अंतर।" },
+      { cat:"विविध", text_hi:"'तुलसीदास' ने रामचरितमानस की रचना किस भाषा में की?", opts_hi:["ब्रज","अवधी","खड़ी बोली","संस्कृत"], correct:1, correctAns:"अवधी", explanation_hi:"रामचरितमानस अवधी भाषा में लिखी गई है।", hint_hi:"तुलसीदास की भाषा याद करें।" }
+    ];
+    
+    const TOTAL_QS = 40;
+    let appState = { userName: localStorage.getItem('cuet_hindi_user') || '', answers: {}, markedSet: new Set(), visitedSet: new Set(), currentIdx: 0, timeLeft: 45 * 60, timerInterval: null, testActive: false, examSubmitted: false, reviewMode: false, currentLang: 'hi' };
+
+    function t(key, q) {
+      if (!q) return '';
+      return q[key+'_hi'] || q[key+'_en'] || '';
+    }
+
+    function calculatePercentile(score) { const maxScore = TOTAL_QS * 5; const minScore = -TOTAL_QS * 1; let normalized = (score - minScore) / (maxScore - minScore); normalized = Math.min(1, Math.max(0, normalized)); return (Math.pow(normalized, 0.85) * 100).toFixed(2); }
+    function formatTimeSec(sec){ let m = Math.floor(sec/60); let s = sec % 60; return `${m}m ${s}s`; }
+    function getPerformanceTag(score) { if (score >= 180) return "🧠 हिंदी चैंपियन"; if (score >= 150) return "💪 उत्कृष्ट"; if (score >= 100) return "⚡ अच्छा प्रयास"; return "📉 और अभ्यास की आवश्यकता"; }
+    function speedAnalysis() { const attempted = Object.keys(appState.answers).length; const timeUsed = 2700 - appState.timeLeft; if (timeUsed <= 0) return "0 Q/min"; return (attempted / (timeUsed / 60)).toFixed(2) + " Q/min"; }
+    function estimateRank(percentile) { return Math.round((100 - parseFloat(percentile)) / 100 * 50000); }
+    function showLoading(msg) { document.getElementById('loadingMessage').innerText = msg; document.getElementById('loadingOverlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+    function showToast(title, icon='success', timer=1800) { Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer }); }
+    function updateAttemptStats() { const att = Object.keys(appState.answers).length; document.getElementById('attemptCount').innerText = att; document.getElementById('unansweredCount').innerText = TOTAL_QS - att; document.getElementById('trendMsg').innerHTML = att > 25 ? "🔥 तेज़ गति" : "⚡ सुधार जारी"; }
+    function persistLocal() { if (!appState.testActive || appState.reviewMode) return; const save = { answers: appState.answers, marked: Array.from(appState.markedSet), visited: Array.from(appState.visitedSet), currentIdx: appState.currentIdx, timeLeft: appState.timeLeft, userName: appState.userName, currentLang: appState.currentLang }; localStorage.setItem('cuet_hindi_progress', JSON.stringify(save)); }
+    function saveResultToStorage(score, correct, wrong, accuracy) {
+      const results = JSON.parse(localStorage.getItem('cuet_hindi_results') || '[]');
+      results.push({
+        testCode: CURRENT_TEST_CODE,
+        testName: CURRENT_TEST_NAME,
+        userName: appState.userName,
+        score, correct, wrong, accuracy,
+        date: new Date().toISOString(),
+        timeUsed: formatTimeSec(2700 - appState.timeLeft)
+      });
+      if (results.length > 20) results.shift();
+      localStorage.setItem('cuet_hindi_results', JSON.stringify(results));
+    }
+    function loadSavedProgress() { const saved = localStorage.getItem('cuet_hindi_progress'); if (saved) { try { const d = JSON.parse(saved); if (d.answers && Object.keys(d.answers).length) { appState.answers = d.answers; appState.markedSet = new Set(d.marked); appState.visitedSet = new Set(d.visited); appState.currentIdx = d.currentIdx; appState.timeLeft = d.timeLeft; appState.userName = d.userName || appState.userName; appState.currentLang = d.currentLang || 'hi'; document.getElementById('resumeSection').classList.remove('hidden'); } } catch(e){} } }
+    function startTimerUI() { if (appState.timerInterval) clearInterval(appState.timerInterval); appState.timerInterval = setInterval(() => { if (!appState.testActive || appState.reviewMode) return; if (appState.timeLeft <= 0) { clearInterval(appState.timerInterval); finishExamAuto(); } else { appState.timeLeft--; const mins = Math.floor(appState.timeLeft / 60); const secs = appState.timeLeft % 60; document.getElementById('liveTimer').innerText = `${mins}:${secs.toString().padStart(2,'0')}`; persistLocal(); } }, 1000); }
+    async function finishExamAuto() { if (appState.testActive && !appState.examSubmitted) await submitMockExam(); }
+    function renderPaletteGrid() { const grid = document.getElementById('paletteGrid'); grid.innerHTML = ''; for (let i=0; i<TOTAL_QS; i++) { const btn = document.createElement('div'); btn.className = 'pal-num'; btn.innerText = i+1; if (appState.answers[i] !== undefined) btn.classList.add('pal-answered'); else if (appState.markedSet.has(i)) btn.classList.add('pal-marked'); else if (appState.visitedSet.has(i)) btn.classList.add('pal-visited'); if (i === appState.currentIdx) btn.classList.add('pal-current'); btn.onclick = () => { appState.currentIdx = i; renderCurrentQuestion(); }; grid.appendChild(btn); } }
+    function renderCurrentQuestion() {
+      if ((!appState.testActive && !appState.reviewMode && !appState.examSubmitted)) return;
+      const q = QUESTIONS[appState.currentIdx];
+      const existingImg = document.querySelector('.question-image-container');
+      if (existingImg) existingImg.remove();
+      appState.visitedSet.add(appState.currentIdx);
+      document.getElementById('currentQno').innerText = appState.currentIdx+1;
+      document.getElementById('questionText').innerHTML = t('text', q).replace(/\n/g, '<br>');
+      document.getElementById('sectionLabel').innerHTML = q.cat;
+      document.getElementById('chapterTagDisplay').innerHTML = `🧩 ${q.cat}`;
+      const optsDiv = document.getElementById('optionsList');
+      optsDiv.innerHTML = '';
+      const opts = t('opts', q);
+      if (Array.isArray(opts)) {
+        opts.forEach((opt, idx) => { let extraClass = ""; if (appState.reviewMode) { if (idx === q.correct) extraClass = "correct-opt"; if (appState.answers[appState.currentIdx] === idx && idx !== q.correct) extraClass = "wrong-opt"; } else { if (appState.answers[appState.currentIdx] === idx) extraClass = "active-opt"; } const optDiv = document.createElement('div'); optDiv.className = `option-item ${extraClass}`; optDiv.innerHTML = `<div class="opt-letter">${String.fromCharCode(65+idx)}</div><div style="flex:1">${opt}</div>`; if (!appState.reviewMode) { optDiv.onclick = () => { if (appState.testActive) { appState.answers[appState.currentIdx] = idx; renderCurrentQuestion(); updateAttemptStats(); showToast("✅ उत्तर सहेजा गया", "success", 600); persistLocal(); } }; } optsDiv.appendChild(optDiv); });
+      }
+      if (appState.reviewMode) { const expDiv = document.createElement("div"); expDiv.style.marginTop = "12px"; expDiv.style.padding = "12px"; expDiv.style.borderRadius = "16px"; expDiv.style.background = "#eef2ff"; if (document.body.classList.contains('dark')) expDiv.style.background = "#1e293b"; expDiv.innerHTML = `<strong>📘 व्याख्या:</strong><br>${t('explanation', q)}<br><button id="exitReviewBtn" class="btn-block" style="margin-top:12px;">🔙 समीक्षा से बाहर निकलें</button>`; optsDiv.appendChild(expDiv); document.getElementById('exitReviewBtn')?.addEventListener('click',()=>{ appState.reviewMode=false; document.getElementById('testPanel').classList.add('hidden'); document.getElementById('resultPanel').classList.remove('hidden'); }); } renderPaletteGrid(); updateAttemptStats(); if(!appState.reviewMode) persistLocal(); }
+    function navigateQuestion(delta) { let newIdx = appState.currentIdx + delta; if (newIdx >= 0 && newIdx < TOTAL_QS) { appState.currentIdx = newIdx; renderCurrentQuestion(); } else showToast(delta>0 ? "📌 अंतिम प्रश्न" : "📌 पहला प्रश्न", "info"); }
+    function showHint() { if(appState.reviewMode) return; const q = QUESTIONS[appState.currentIdx]; Swal.fire({ title: '💡 स्मार्ट संकेत', html: `<div style="text-align:left;"><p><strong>Q${appState.currentIdx+1}:</strong> ${t('text', q)}</p><p>🔍 ${t('hint', q) || 'अवधारणात्मक रूप से सोचें'}</p><p>📚 ${q.cat}</p></div>`, icon: 'info' }); }
+    function jumpToUnanswered() { for (let i=0;i<TOTAL_QS;i++) if (appState.answers[i]===undefined) { appState.currentIdx=i; renderCurrentQuestion(); showToast(`🎯 Q ${i+1}`,"info"); return; } showToast("🎉 सभी उत्तर दिए गए!","success"); }
+    function jumpToMarked() { let arr=Array.from(appState.markedSet); if(!arr.length){ showToast("⚠️ कोई चिह्नित नहीं","info"); return; } let next=arr.find(idx=>idx>appState.currentIdx)??arr[0]; appState.currentIdx=next; renderCurrentQuestion(); showToast(`🏷️ चिह्नित Q${next+1}`,"info"); }
+    async function submitScoreToBackend(score, correct, wrong, accuracy) { try { await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name:appState.userName, score, correct, wrong, accuracy, testMode:'CUET_HINDI_HARD_MOCK2', testCode: CURRENT_TEST_CODE, testName: CURRENT_TEST_NAME, totalQuestions:TOTAL_QS, difficulty:'Hard', section:'Hindi' }) }); } catch(e){} }
+    async function submitMockExam() { if(!appState.testActive) return; showLoading("🧠 मूल्यांकन हो रहा है..."); appState.testActive=false; appState.examSubmitted=true; clearInterval(appState.timerInterval); let correct=0,wrong=0; for(let i=0;i<TOTAL_QS;i++){ const ans=appState.answers[i]; if(ans!==undefined) { ans===QUESTIONS[i].correct ? correct++ : wrong++; } } const score=correct*5 - wrong*1; const accuracy=correct+wrong===0?0:((correct/(correct+wrong))*100).toFixed(1); await submitScoreToBackend(score,correct,wrong,accuracy); saveResultToStorage(score, correct, wrong, accuracy); localStorage.removeItem('cuet_hindi_progress'); hideLoading(); showResultScreen(score,correct,wrong,accuracy); }
+    function showResultScreen(score,correct,wrong,acc) { document.getElementById('testPanel').classList.add('hidden'); const resDiv=document.getElementById('resultPanel'); resDiv.classList.remove('hidden'); const percentile = calculatePercentile(score); const perfTag = getPerformanceTag(score); const timeUsedSec = 2700 - appState.timeLeft; const speed = speedAnalysis(); const rankEst = estimateRank(percentile); resDiv.innerHTML=`<div class="card-header">🧠 CUET हिंदी स्कोरकार्ड</div><div style="padding:24px; text-align:center;"><div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;"><div><h3>🏆 स्कोर</h3><span class="result-highlight">${score}</span></div><div><h3>✅ सही</h3><span style="color:#10b981; font-size:1.8rem;">${correct}</span></div><div><h3>❌ गलत</h3><span style="color:#ef4444; font-size:1.8rem;">${wrong}</span></div><div><h3>🎯 सटीकता</h3><span style="font-size:1.8rem;">${acc}%</span></div><div><h3>📊 प्रतिशतक</h3><span style="font-size:1.8rem; color:#0ea5e9;">${percentile}%</span></div><div><h3>📈 अनुमानित रैंक</h3><span style="font-size:1.2rem;">#${rankEst}</span></div><div><h3>⏱️ लगा समय</h3><span>${formatTimeSec(timeUsedSec)}</span></div><div><h3>⚡ गति</h3><span>${speed}</span></div></div><h3 style="margin-top:12px;">${perfTag}</h3><div class="action-row" style="margin-top:24px;"><button id="pdfReportBtn" class="action-btn primary-btn">📄 PDF रिपोर्ट</button><button id="sectionalAnalysisBtn" class="action-btn" style="background:#0f3b2c;color:white;">📊 खंडवार</button><button id="exportFullCsvBtn" class="action-btn">📎 पूर्ण CSV</button><button id="exportWrongCsvBtn" class="action-btn">⚠️ गलत CSV</button><button id="leaderboardResultBtn" class="action-btn" style="background:#d97706;color:white;">🏆 लीडरबोर्ड</button><button id="reviewTestBtn" class="action-btn" style="background:#0ea5e9;color:white;">🔍 उत्तर समीक्षा</button><button id="newTestBtn" class="action-btn">🔄 नया टेस्ट</button><button id="prevResultsBtn" class="action-btn" style="background:#6366f1;color:white;">📋 मेरे परिणाम</button></div></div>`; 
+      document.getElementById('pdfReportBtn').onclick = () => { const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFontSize(16); doc.text("CUET Hindi Full Report", 20, 20); doc.setFontSize(12); doc.text(`Name: ${appState.userName}`, 20, 35); doc.text(`Score: ${score}`, 20, 45); doc.text(`Percentile: ${percentile}%`, 20, 55); doc.save(`CUET_Hindi_Report_${appState.userName}.pdf`); };
+      document.getElementById('sectionalAnalysisBtn').onclick=()=>{ let cats={}; for(let i=0;i<TOTAL_QS;i++){ let c=QUESTIONS[i].cat; if(!cats[c]) cats[c]={c:0,w:0,u:0}; let a=appState.answers[i]; if(a!==undefined) a===QUESTIONS[i].correct?cats[c].c++:cats[c].w++; else cats[c].u++; } let html='<h3>खंडवार विश्लेषण</h3>'; for(let k in cats){ html+=`<div><strong>${k}</strong> ✅${cats[k].c} ❌${cats[k].w} ⚪${cats[k].u}</div>`; } Swal.fire({title:'हिंदी खंडवार',html:`${html}<button id="closeSecBtn" class="btn-block">बंद करें</button>`,showConfirmButton:false,didRender:()=>document.getElementById('closeSecBtn')?.addEventListener('click',()=>Swal.close())}); };
+      document.getElementById('exportFullCsvBtn').onclick=()=>exportCSV(false); document.getElementById('exportWrongCsvBtn').onclick=()=>exportCSV(true); document.getElementById('leaderboardResultBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('reviewTestBtn').onclick = () => { appState.reviewMode = true; appState.testActive = false; document.getElementById('resultPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); }; document.getElementById('newTestBtn').onclick=()=>window.location.reload(); document.getElementById('prevResultsBtn').onclick=()=>showPreviousResults(); }
+    function showPreviousResults() {
+      const results = JSON.parse(localStorage.getItem('cuet_hindi_results') || '[]');
+      if (results.length === 0) { Swal.fire('कोई परिणाम नहीं', 'इतिहास देखने के लिए एक परीक्षा पूरी करें।', 'info'); return; }
+      let html = '<div style="max-height:400px; overflow-y:auto;"><table style="width:100%; font-size:0.8rem;"><tr><th>दिनांक</th><th>स्कोर</th><th>सटीकता</th></tr>';
+      results.reverse().forEach(r => {
+        html += `<tr><td>${new Date(r.date).toLocaleDateString()}</td><td>${r.score}</td><td>${r.accuracy}%</td></tr>`;
+      });
+      html += '</table></div><button id="closeResBtn" class="btn-block" style="margin-top:10px;">बंद करें</button>';
+      Swal.fire({ title: `📋 पिछले परिणाम (${CURRENT_TEST_CODE})`, html, showConfirmButton: false, didRender: () => document.getElementById('closeResBtn').addEventListener('click', () => Swal.close()) });
+    }
+    function exportCSV(onlyWrong=false) { let rows=[["Q#","प्रश्न","आपका","सही","स्थिति","विषय"]]; for(let i=0;i<TOTAL_QS;i++){ const q=QUESTIONS[i]; let ua=appState.answers[i]; let uaText=ua!==undefined ? (Array.isArray(t('opts',q)) ? t('opts',q)[ua] : "NA") : "NA"; let status=ua===undefined?"अनुत्तरित":ua===q.correct?"सही":"गलत"; if(onlyWrong && status!=="गलत") continue; rows.push([i+1, t('text',q).replace(/\n/g,' '), uaText, q.correctAns, status, q.cat]); } let csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n'); const blob=new Blob(["\uFEFF"+csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=onlyWrong?`wrong_cuet_hindi_${appState.userName}.csv`:`full_cuet_hindi_${appState.userName}.csv`; a.click(); URL.revokeObjectURL(a.href); }
+    async function fetchLeaderboard() { try { showLoading("लीडरबोर्ड..."); const res=await fetch(`${APPS_SCRIPT_URL}?action=leaderboard&testCode=${CURRENT_TEST_CODE}`); const data=await res.json(); hideLoading(); return Array.isArray(data)?data:[]; } catch(e){ hideLoading(); return []; } }
+    async function renderLeaderboardModal() { let data=await fetchLeaderboard(); if(!data.length) data=[{name:"हिंदी चैंपियन",score:200},{name:"CUET एस्पिरेंट",score:180}]; data.sort((a,b)=>b.score-a.score); let top50 = data.slice(0,50); let html=`<div><h3>🏆 CUET हिंदी लीडरबोर्ड</h3><div style="max-height:400px; overflow-y:auto;"><table style="width:100%; border-collapse:collapse;"><tr><th>रैंक</th><th>नाम</th><th>स्कोर</th></tr>`; top50.forEach((e,i)=>html+=`<tr><td>${i+1}</td><td>${e.name||"अनाम"}</td><td>${e.score}</td></tr>`); html+=`</table></div><button id="closeLBGlobal" class="btn-block" style="margin-top:12px;">बंद करें</button></div>`; Swal.fire({title:'',html,showConfirmButton:false,didRender:()=>document.getElementById('closeLBGlobal')?.addEventListener('click',()=>Swal.close())}); }
+    function init() {
+      document.getElementById('darkModeToggle').onclick=()=>{ document.body.classList.toggle('dark'); document.getElementById('darkModeToggle').innerHTML=document.body.classList.contains('dark')?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>'; };
+      let startX = 0; document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }); document.addEventListener('touchend', e => { if (!appState.testActive || appState.reviewMode) return; let dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 40) navigateQuestion(dx > 0 ? -1 : 1); });
+      document.getElementById('proceedToInstBtn').onclick=()=>{ const name=document.getElementById('candidateNameField').value.trim(); if(!name){ showToast("⚠️ कृपया नाम दर्ज करें","warning"); return; } appState.userName=name; localStorage.setItem('cuet_hindi_user',name); document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${name.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.remove('hidden'); };
+      document.getElementById('confirmStartExam').onclick=()=>{ appState.testActive=true; appState.examSubmitted=false; appState.reviewMode=false; appState.answers={}; appState.markedSet.clear(); appState.visitedSet.clear(); appState.currentIdx=0; appState.timeLeft=45*60; localStorage.removeItem('cuet_hindi_progress'); document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); startTimerUI(); renderCurrentQuestion(); updateAttemptStats(); };
+      document.getElementById('backToWelcomeBtn').onclick=()=>{ document.getElementById('welcomePanel').classList.remove('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); };
+      document.getElementById('prevQMobile').onclick=()=>navigateQuestion(-1); document.getElementById('nextQMobile').onclick=()=>navigateQuestion(1); document.getElementById('markReviewMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ appState.markedSet.has(appState.currentIdx)?appState.markedSet.delete(appState.currentIdx):appState.markedSet.add(appState.currentIdx); renderPaletteGrid(); } }; document.getElementById('hintBtnMobile').onclick=()=>showHint(); document.getElementById('clearMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ delete appState.answers[appState.currentIdx]; renderCurrentQuestion(); updateAttemptStats(); } }; document.getElementById('saveAndNextMobile').onclick=()=>{ if(appState.answers[appState.currentIdx]!==undefined) navigateQuestion(1); else showToast("⚠️ कृपया एक विकल्प चुनें","error"); }; document.getElementById('finalSubmitTestBtn').onclick=()=>{ if(appState.testActive) Swal.fire({ title:"जमा करें?", text:"आप बाद में संपादित नहीं कर सकते।", icon:"question", showCancelButton:true }).then(r=>{ if(r.isConfirmed) submitMockExam(); }); }; document.getElementById('pauseSaveBtn').onclick=()=>{ persistLocal(); showToast("💾 प्रगति सहेजी गई","success"); }; document.getElementById('fullScreenBtn').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }; document.getElementById('quickNavBtn').onclick=()=>jumpToUnanswered(); document.getElementById('jumpMarkedBtn').onclick=()=>jumpToMarked(); document.getElementById('viewLiveLeaderboardBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('resumeMockBtn').onclick=()=>{ const saved=localStorage.getItem('cuet_hindi_progress'); if(saved){ const d=JSON.parse(saved); appState.answers=d.answers; appState.markedSet=new Set(d.marked); appState.visitedSet=new Set(d.visited); appState.currentIdx=d.currentIdx; appState.timeLeft=d.timeLeft; appState.userName=d.userName; appState.testActive=true; appState.reviewMode=false; document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); startTimerUI(); updateAttemptStats(); } else showToast("⚠️ कोई सहेजी गई प्रगति नहीं","error"); }; document.getElementById('quickStatsBtn').onclick = () => showPreviousResults(); document.getElementById('floatPrevBtn').onclick=()=>navigateQuestion(-1); document.getElementById('floatNextBtn').onclick=()=>navigateQuestion(1);
+      loadSavedProgress(); if(appState.userName){ document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('candidateNameField').value=appState.userName; }
+    }
+    init();
+  })();
+</script>
+</body>
+</html>
